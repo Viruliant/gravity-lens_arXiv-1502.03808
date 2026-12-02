@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IOP/KaTeX cleanup pass over paper.md:
+"""IOP/KaTeX cleanup pass over arXiv-1502.03808v2.md:
 - strip \\fl and \\nonumber (iopart artifacts)
 - drop blank lines immediately before a CLOSING $$ (not openings)
 - {\bf x} -> \mathbf{x}, $\bf N$ -> $\mathbf{N}$

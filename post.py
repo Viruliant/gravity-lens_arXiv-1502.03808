@@ -7,7 +7,7 @@
 """
 import re, sys, subprocess
 
-md = open('paper.md', encoding='utf-8').read()
+md = open('arXiv-1502.03808v2.md', encoding='utf-8').read()
 tex = open(sys.argv[1], encoding='utf-8').read()
 
 def balanced(text, start):
@@ -91,5 +91,5 @@ header = '# %s\n\n%s\n\n%s\n\n## Abstract\n\n%s\n' % (
     abstract)
 final = header + '\n' + rest + '\n'
 final = final.replace('## References', '# References') if '## References' in final else final
-open('paper.md', 'w', encoding='utf-8').write(final)
+open('arXiv-1502.03808v2.md', 'w', encoding='utf-8').write(final)
 print('done. lines:', final.count('\n'))
