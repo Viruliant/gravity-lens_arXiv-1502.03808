@@ -35,3 +35,13 @@ How `paper.md` was produced from the arXiv source tarball (`arXiv-1502.03808v2.t
 - Cross-references are plain numbers, not links (GitHub strips custom heading anchors)
 - Display equation numbers from the original are not shown in the document body, only referenced inline
 - Script paths and the source filename are hardcoded; adjust at the top of each script for reuse
+
+## IOP macro / KaTeX cleanup pass (`fixmd.py`, `fixover.py`)
+
+`iopart.cls` leaks non-standard macros into the math that markdown renderers (GitHub's KaTeX, Obsidian) reject. A post-conversion cleanup applies:
+
+- strip `\fl` (IOP flush-left marker inside equations) and leftover `\nonumber` tags
+- delete blank lines inside `$$…$$` blocks — parsers treat them as paragraph breaks and close the math prematurely (only safe inside delimited math, which is why a naive global regex for this is risky)
+- legacy TeX syntax: `{\bf x}` → `\mathbf{x}`, `{a \over b}` → `\frac{a}{b}` (`fixover.py` brace-matches operands, handles nesting, ignores escaped `\{ \}`)
+
+Re-verify after: `grep -c '\\fl\|\\nonumber\|{\\bf\|\\over' paper.md` should be 0, and the pandoc round-trip Math count should not drop. A pre-cleanup copy is kept as `paper.md.bak`.

@@ -72,7 +72,7 @@ The ray tracing part of DNGR produces a map from the celestial sphere (or the su
 
 1.  In DNGR, we adopt Boyer-Lindquist coordinates $(t,r,\theta,\phi)$ for the black hole’s Kerr spacetime. At each event we introduce the locally non-rotating observer, also called the fiducial observer or FIDO in the Membrane Paradigm [34]: the observer whose 4-velocity is orthogonal to the surfaces of constant $t$, the Kerr metric’s space slices. We regard the FIDO as *at rest* in space, and give the FIDO orthonormal basis vectors, $\{{\mathbf e}_{\hat r}, {\mathbf e}_{\hat \theta}, {\mathbf e}_{\hat \phi}\}$, that point along the spatial coordinate lines.
 
-2.  We specify the camera’s coordinate location $(r_c,\theta_c,\phi_c)$; its direction of motion relative to the FIDO there, a unit vector $\bf B$ in the camera’s reference frame; and the camera’s speed $\beta$ relative to the FIDO.
+2.  We specify the camera’s coordinate location $(r_c,\theta_c,\phi_c)$; its direction of motion relative to the FIDO there, a unit vector $\mathbf{B}$ in the camera’s reference frame; and the camera’s speed $\beta$ relative to the FIDO.
 
 3.  In the camera’s reference frame, we set up a right-handed set of three orthonormal basis vectors $\{{\mathbf e}_x, {\mathbf e}_y, {\mathbf e}_z\}$, with ${\mathbf e}_y \equiv {\mathbf B}$ along the direction of the camera’s motion, ${\mathbf e}_x$ perpendicular to ${\mathbf e}_y$ and in the plane spanned by ${\mathbf e}_{\hat r}$ and $\e_{\hat \phi}$, and ${\mathbf e}_z$ orthogonal to ${\mathbf e}_x$ and ${\mathbf e}_y$. See Figure 1. And we then set up a spherical polar coordinate system $\{\theta_{cs}, \phi_{cs}\}$ for the camera’s local sky (i.e. for the directions of incoming light rays) in the usual manner dictated by the camera’s Cartesian basis vectors $\{{\mathbf e}_x, {\mathbf e}_y, {\mathbf e}_z\}$.
 
@@ -268,7 +268,7 @@ As the camera makes each additional prograde trip around the black hole, the ima
 
 ## Aberration: Influence of the camera’s speed
 
-The gravitational lensing pattern is strongly influenced not only by the black hole’s spin and the camera’s location, but also by the camera’s orbital speed. We explore this in Figure 12, where we show the gravitationally lensed paint-swatch checkerboard of Figure 10a for a black hole with spin $a/M=0.999$, a camera in the equatorial plane at radius $r_c=2.60M$, and three different camera velocities, all in the azimuthal ${\bf e}_{\hat \phi}$ direction: (a) camera moving along a prograde circular geodesic orbit [coordinate angular velocity $d\phi/dt =1/(a + r_c^{3/2})$ in the notation of 6.1]; (b) camera moving along a zero-angular-momentum orbit [$d\phi/dt=  \omega$, Eq. (2), which is speed $-0.546 c$ as measured by a circular, geodesic observer]; and (c) a static camera, i.e. at rest in the Boyer-Lindquist coordinate system [$d\phi/dt = 0$, which is speed $-0.813 c$ as measured by the circular, geodesic observer].
+The gravitational lensing pattern is strongly influenced not only by the black hole’s spin and the camera’s location, but also by the camera’s orbital speed. We explore this in Figure 12, where we show the gravitationally lensed paint-swatch checkerboard of Figure 10a for a black hole with spin $a/M=0.999$, a camera in the equatorial plane at radius $r_c=2.60M$, and three different camera velocities, all in the azimuthal $\mathbf{e}_{\hat \phi}$ direction: (a) camera moving along a prograde circular geodesic orbit [coordinate angular velocity $d\phi/dt =1/(a + r_c^{3/2})$ in the notation of 6.1]; (b) camera moving along a zero-angular-momentum orbit [$d\phi/dt=  \omega$, Eq. (2), which is speed $-0.546 c$ as measured by a circular, geodesic observer]; and (c) a static camera, i.e. at rest in the Boyer-Lindquist coordinate system [$d\phi/dt = 0$, which is speed $-0.813 c$ as measured by the circular, geodesic observer].
 
 The huge differences in lensing pattern, for these three different camera velocities, are due, of course, to special relativistic aberration. (We thank Alain Riazuelo for pointing out to us that aberration effects should be huge.) For prograde geodesic motion (top picture), the hole’s shadow is relatively small and the sky around it, large. As seen in the geodesic reference frame, the zero-angular-momentum camera and the static camera are moving in the direction of the red/black dot—i.e., toward the right part of the external universe and away from the right part of the black-hole shadow—at about half and 4/5 the speed of light respectively. So the zero-angular-momentum camera (middle picture) sees the hole’s shadow much enlarged due to aberration, and the external universe shrunken; and the static camera sees the shadow enlarged so much that it encompasses somewhat more than half the sky (more than $2\pi$ steradians), and sees the external universe correspondingly shrunk.
 
@@ -384,79 +384,65 @@ $$
 \begin{aligned}
 \rho = \sqrt{r^2 + a^2 \cos^2\theta}\;, \;\;
 \Delta = r^2 -2r+a^2\;, \;\;
-\Sigma=\sqrt{(r^2+a^2)^2 -a^2 \Delta \sin^2\theta}\;, \nonumber \\
-\alpha={\rho \sqrt{\Delta}\over\Sigma}\;, \quad
-\omega = {2 a r \over \Sigma^2} \;, \quad
-\varpi =  {\Sigma \sin\theta \over \rho}\;;
-
+\Sigma=\sqrt{(r^2+a^2)^2 -a^2 \Delta \sin^2\theta}\;, \\
+\alpha=\frac{\rho \sqrt{\Delta}}{\Sigma}\;, \quad
+\omega = \frac{2 a r}{\Sigma^2} \;, \quad
+\varpi =  \frac{\Sigma \sin\theta}{\rho}\;;
 \end{aligned}
 $$
 (ii) the 3+1 split of spacetime into space plus time embodied in this form of the metric; and (iii) the family of fiducial observers (FIDOs) whose world lines are orthogonal to the 3-spaces of constant $t$, and their orthonormal basis vectors that lie in those 3-spaces and are depicted in Figure 1,
 $$
-{\bf e}_{\hat r} = {\sqrt{\Delta}\over\rho} {\partial\over\partial r}\;, \quad
-{\bf e}_{\hat \theta} = {1\over\rho}{\partial\over\partial \theta}\;, \quad
-{\bf e}_{\hat \phi} = {1\over \varpi}{\partial\over\partial \phi}\;.
-
+\mathbf{e}_{\hat r} = \frac{\sqrt{\Delta}}{\rho} \frac{\partial}{\partial r}\;, \quad
+\mathbf{e}_{\hat \theta} = \frac{1}{\rho}\frac{\partial}{\partial \theta}\;, \quad
+\mathbf{e}_{\hat \phi} = \frac{1}{\varpi}\frac{\partial}{\partial \phi}\;.
 $$
 We shall also need three functions of $r$ and of a ray’s constants of motion $b$ (axial angular momentum) and $q$ (Carter constant), which appear in the ray’s evolution equations (15) below—i.e., in the equations for a *null* geodesic:
 $$
-\fl
 P = r^2+a^2 - a b\;,\;\;
 R = P^2 - \Delta[(b-a)^2+q]\;, \;\;
-\Theta = q-\cos^2\theta\left({b^2\over\sin^2\theta} - a^2\right)\;.
-
+\Theta = q-\cos^2\theta\left(\frac{b^2}{\sin^2\theta} - a^2\right)\;.
 $$
 And we shall need the function $q_o(b_o)$, which identifies the constants of motion for rays (photons) that are unstably trapped in constant-$r$ orbits around the black hole. This function is defined parametrically by [46]
 $$
-b_o  \equiv -{r_o^3-3 r_o^2 + a^2 r_o + a^2 \over a(r_o-1)} \;,\;\;
-q_o \equiv - {r_o^3(r_o^3 - 6 r_o^2 + 9 r_o - 4a^2)\over a^2(r_o-1)^2}\;,
-
+b_o  \equiv -\frac{r_o^3-3 r_o^2 + a^2 r_o + a^2}{a(r_o-1)} \;,\;\;
+q_o \equiv - \frac{r_o^3(r_o^3 - 6 r_o^2 + 9 r_o - 4a^2)}{a^2(r_o-1)^2}\;,
 $$
 where $r_o$ is the radius of the trapped orbit, which runs over the interval $r_1  \le  r_o \le r_2$, with
 $$
-r_1 \equiv 2 \left\{1 + \cos\left[{2\over3} \arccos(-a)\right]\right\}\;, \;\;
-r_2  \equiv 2 \left\{1 + \cos\left[{2\over3} \arccos(+a)\right]\right\}\;. 
-
+r_1 \equiv 2 \left\{1 + \cos\left[\frac{2}{3} \arccos(-a)\right]\right\}\;, \;\;
+r_2  \equiv 2 \left\{1 + \cos\left[\frac{2}{3} \arccos(+a)\right]\right\}\;. 
 $$
 
 The prescription that we use, in DNGR, for computing the ray-tracing map and the blue shift is the following concrete embodiment of the discussion in Section 2.1.
 
 1.  Specify the camera’s location $(r_c,\theta_c,\phi_c)$, and its speed $\beta$ and the components $B_{\hat r}$, $B_{\hat \theta}$, and $B_{\hat \phi}$ of its direction of motion relative to the FIDO at its location; and specify the ray’s incoming direction $(\theta_{cs}, \phi_{cs})$ on the camera’s local sky. [Note: If the camera is in a circular, equatorial geodesic orbit around the black hole, then
     $$
-    \fl
     B_{\hat r} = 0\;,\quad B_{\hat \theta}=0\;, \quad B_{\hat \phi}=1\;, \quad
-    \beta = {\varpi\over\alpha}(\Omega - \omega)\;, \quad \textrm{where } \;\Omega = {1\over(a+r_c^{3/2})}
-    
+    \beta = \frac{\varpi}{\alpha}(\Omega - \omega)\;, \quad \textrm{where } \;\Omega = \frac{1}{(a+r_c^{3/2})}
     $$
     is the geodesic angular velocity at the camera’s radius $r_c$, and the other quantities are defined in Equations (2).]
 
-2.  Compute, in the camera’s proper reference frame, the Cartesian components (Figure 1) of the unit vector $\bf N$ that points in the direction of the incoming ray
+2.  Compute, in the camera’s proper reference frame, the Cartesian components (Figure 1) of the unit vector $\mathbf{N}$ that points in the direction of the incoming ray
     $$
     N_x = \sin\theta_{cs} \cos\phi_{cs}\;, \;
     N_y = \sin\theta_{cs} \sin\phi_{cs}\;, \;
     N_z = \cos\theta_{cs}\;.
-    
     $$
 
-3.  Using the equations for relativistic aberration, compute the direction of motion of the incoming ray, ${\bf n}_F$, as measured by the FIDO in Cartesian coordinates aligned with those of the camera:
+3.  Using the equations for relativistic aberration, compute the direction of motion of the incoming ray, $\mathbf{n}_F$, as measured by the FIDO in Cartesian coordinates aligned with those of the camera:
     $$
-    n_{F\,y}  = {-N_y + \beta \over 1-\beta N_y}\;, \;\;
-    n_{F\,x} = {- \sqrt{1-\beta^2} N_x \over 1-\beta N_y}\;,\;\;
-    n_{F\,z} = {- \sqrt{1-\beta^2} N_z \over 1-\beta N_y}\;;
-    
+    n_{F\,y}  = \frac{-N_y + \beta}{1-\beta N_y}\;, \;\;
+    n_{F\,x} = \frac{- \sqrt{1-\beta^2} N_x}{1-\beta N_y}\;,\;\;
+    n_{F\,z} = \frac{- \sqrt{1-\beta^2} N_z}{1-\beta N_y}\;;
     $$
-    and from these, compute the components of ${\bf n}_F$ on the FIDO’s spherical orthonormal basis:
+    and from these, compute the components of $\mathbf{n}_F$ on the FIDO’s spherical orthonormal basis:
     $$
     \begin{aligned}
-    \fl 
-    n_{F\,\hat r} ={B_{\hat \phi}\over\kappa} \,n_{F\,x} + B_{\hat r} \,n_{F\,y} + {B_{\hat r} B_{\hat \theta}\over\kappa}
+    n_{F\,\hat r} =\frac{B_{\hat \phi}}{\kappa} \,n_{F\,x} + B_{\hat r} \,n_{F\,y} + \frac{B_{\hat r} B_{\hat \theta}}{\kappa}
     \,n_{F\,z}\;, \quad
-    n_{F\,\hat \theta} = B_{\hat \theta} \,n_{F\,y} - \kappa \,n_{F\,z}\;, \nonumber \\
-    \fl 
-    n_{F\, \hat \phi} = -{B_{\hat r}\over\kappa}\, n_{F\, x} + B_{\hat \phi} \, n_{F\,y} + {B_{\hat \theta} B_{\hat \phi}
-    \over \kappa}\, n_{F\, z}\;, \quad
+    n_{F\,\hat \theta} = B_{\hat \theta} \,n_{F\,y} - \kappa \,n_{F\,z}\;, \\
+    n_{F\, \hat \phi} = -\frac{B_{\hat r}}{\kappa}\, n_{F\, x} + B_{\hat \phi} \, n_{F\,y} + \frac{B_{\hat \theta} B_{\hat \phi}}{\kappa}\, n_{F\, z}\;, \quad
     \textrm{where } \kappa \equiv \sqrt{1-B_{\hat \theta}^2} = \sqrt{B_{\hat r}^2+B_{\hat \phi}^2}\;.
-    
     \end{aligned}
     $$
     
@@ -465,18 +451,16 @@ The prescription that we use, in DNGR, for computing the ray-tracing map and the
     $$
     \begin{aligned}
     p_t =-1\;, \quad
-    p_r = E_F {\rho \over\sqrt{\Delta}} \,n_{F\,\hat r}\;, \quad
+    p_r = E_F \frac{\rho}{\sqrt{\Delta}} \,n_{F\,\hat r}\;, \quad
     p_\theta = E_F \rho \,n_{F\,\hat\theta}\;, \quad
-    p_\phi = E_F \varpi \, n_{F\,\hat\phi}\;, \quad \nonumber \\
-    \textrm{where } E_F = {1\over \alpha+\omega\varpi n_{F\,\hat\phi}}
-    
+    p_\phi = E_F \varpi \, n_{F\,\hat\phi}\;, \quad \\
+    \textrm{where } E_F = \frac{1}{\alpha+\omega\varpi n_{F\,\hat\phi}}
     \end{aligned}
     $$
     is the energy measured by the FIDO. (Note: $p_\alpha$ can also be regarded as the ray’s wave vector or simply as a tangent vector to the ray.) Then compute the ray’s other two conserved quantities: its axial angular momentum $b$ and its Carter constant $q$:
     $$
     b =  p_\phi\;, \quad
-    q = p_\theta^2 + \cos^2\theta\left({b^2\over\sin^2\theta} - a^2 \right) \;.
-    
+    q = p_\theta^2 + \cos^2\theta\left(\frac{b^2}{\sin^2\theta} - a^2 \right) \;.
     $$
     (Note: if we had not set $p_t=-1$, then $b$ would be $-p_\phi/p_t$ and $q$ would be (Carter constant)$/p_t^2$.)
 
@@ -484,28 +468,25 @@ The prescription that we use, in DNGR, for computing the ray-tracing map and the
     $$
     b_1 < b < b_2\;, \;\;  \textrm{where } b_1=b_o(r_2)\;, \; \;
     b_2 = b_o(r_1)\;, 
-    
     $$
     with $r_1$ and $r_2$ given by Equations (6) and the function $b_o(r_o)$ given by Equations (5); and (v.2) the ray’s value of $q$ lies in the range
     $$
     q< q_o(b)\;, \;\; \textrm{where } q_o(b) \textrm{ is defined  by Equations (5).}
-    
     $$
      (b) If the answer to (a) is *yes*, then there are no radial turning points for that $\{b,q\}$, whence if $p_r>0$ at the camera’s location, the ray comes from the horizon; and if $p_r<0$ there, it comes from the celestial sphere. (c) If the answer to (a) is *no*, then there are two radial turning points for that $\{b,q\}$, and if the camera radius $r_c$ is greater than or equal to the radius $r_{\rm up}$ of the upper turning point, then the ray comes from the celestial sphere; otherwise, it comes from the horizon. Here $r_{\rm up}$ is the largest real root of $R(r)=0$, with $R(r)$ defined by Equations (4).
 
 6.  If the ray comes from the celestial sphere, then compute its point of origin there as follows: Beginning with the computed values of the constants of motion and canonical momenta, and beginning in space at the camera’s location, integrate the ray equations[^3]
     $$
     \begin{aligned}
-    {dr\over d\zeta} = {\Delta\over \rho^2}\, p_r\;, \quad
-    {d\theta\over d\zeta} = {1\over\rho^2}\, p_\theta\;, \quad
-    {d\phi\over d\zeta} = 
-    - {\partial \over \partial b}\left({R+\Delta\Theta\over 2 \Delta \rho^2}\right)\;, \nonumber \\
-    {d p_r\over d\zeta} =  {\partial \over \partial r}
-    \left[- {\Delta\over 2\rho^2}\, p_r^2 
-    - {1\over 2\rho^2}\, p_\theta^2 + \left({R+\Delta\Theta\over 2 \Delta \rho^2}\right) \right] \;, \nonumber \\
-    {d p_\theta\over d\zeta} =  {\partial \over \partial \theta}\left[- {\Delta\over 2\rho^2}\, p_r^2 
-    - {1\over 2\rho^2} \,p_\theta^2 + \left({R+\Delta\Theta\over 2 \Delta \rho^2}\right) \right] \;
-    
+    \frac{dr}{d\zeta} = \frac{\Delta}{\rho^2}\, p_r\;, \quad
+    \frac{d\theta}{d\zeta} = \frac{1}{\rho^2}\, p_\theta\;, \quad
+    \frac{d\phi}{d\zeta} = 
+    - \frac{\partial}{\partial b}\left(\frac{R+\Delta\Theta}{2 \Delta \rho^2}\right)\;, \\
+    \frac{d p_r}{d\zeta} =  \frac{\partial}{\partial r}
+    \left[- \frac{\Delta}{2\rho^2}\, p_r^2 
+    - \frac{1}{2\rho^2}\, p_\theta^2 + \left(\frac{R+\Delta\Theta}{2 \Delta \rho^2}\right) \right] \;, \\
+    \frac{d p_\theta}{d\zeta} =  \frac{\partial}{\partial \theta}\left[- \frac{\Delta}{2\rho^2}\, p_r^2 
+    - \frac{1}{2\rho^2} \,p_\theta^2 + \left(\frac{R+\Delta\Theta}{2 \Delta \rho^2}\right) \right] \;
     \end{aligned}
     $$
 
@@ -513,159 +494,143 @@ The prescription that we use, in DNGR, for computing the ray-tracing map and the
 
 7.  Compute the light’s blue shift, i.e. the ratio of its frequency $f_c$ as seen by the camera to its frequency $f'$ as seen by the source at rest on the celestial sphere, from
     $$
-    {f_c\over f'} 
+    \frac{f_c}{f'} 
     =
      \left(\frac{\sqrt{1-\beta^2}}{1- \beta N_y }\right)
-     \left( {1-b\omega\over\alpha}\right) \;.
-     
+     \left( \frac{1-b\omega}{\alpha}\right) \;.
     $$
 
 ## Ray-bundle equations
 
-In this section we give a step-by-step prescription for evolving a tiny bundle of rays (a light beam) along a reference ray, from the camera to the celestial sphere, with the goal of learning the beam’s major and minor angular diameters $\delta_+$ and $\delta_-$ on the celestial sphere, and the angle $\mu$ from ${\bf e}_{\theta'}$ on the celestial sphere to the beam’s major axis (cf. Figure 1). As in the previous subsection, we set the black hole’s mass to unity, $M=1$.
+In this section we give a step-by-step prescription for evolving a tiny bundle of rays (a light beam) along a reference ray, from the camera to the celestial sphere, with the goal of learning the beam’s major and minor angular diameters $\delta_+$ and $\delta_-$ on the celestial sphere, and the angle $\mu$ from $\mathbf{e}_{\theta'}$ on the celestial sphere to the beam’s major axis (cf. Figure 1). As in the previous subsection, we set the black hole’s mass to unity, $M=1$.
 
 Our prescription is a concrete embodiment of the discussion in Section 2.2; it is a variant of the Sachs optical scalar equations [37]; and it is a slight modification of a prescription developed in the 1970s by Serge Pineault and Robert Roeder [35, 36].[^4]
 
 Our prescription relies on the following functions, which are defined along the reference ray. (a) The components of the ray bundle’s 4-momentum (wave vector) on the FIDO’s orthonormal spherical basis
 $$
-\fl
-p^{\hat r} = p_{\hat r} ={\sqrt{\Delta}\over \rho} p_r\;,\quad
-p^{\hat \theta} = p_{\hat \theta} = {p_\theta \over\rho} \;,\quad
-p^{\hat \phi} = p_{\hat \phi} = {p_\phi \over\varpi} = {b\over\varpi}\;,\quad
+p^{\hat r} = p_{\hat r} =\frac{\sqrt{\Delta}}{\rho} p_r\;,\quad
+p^{\hat \theta} = p_{\hat \theta} = \frac{p_\theta}{\rho} \;,\quad
+p^{\hat \phi} = p_{\hat \phi} = \frac{p_\phi}{\varpi} = \frac{b}{\varpi}\;,\quad
 p^{\hat t} = \sqrt{p_{\hat r}^2 +p_{\hat \theta}^2 + p_{\hat \phi}^2}\;;
-
 $$
 (b) A function $\mathcal M$ defined on the phase space of the reference ray by
 
 $$
 \begin{aligned}
-\fl
 \mathcal M =
-{1\over {4 \rho ^3 \Sigma ^2
+\frac{1}{{4 \rho ^3 \Sigma ^2
    (p^{\hat r}-p^{\hat t})}}
 \Bigg\{8 a^3 \sqrt{\Delta } r \sin ^2\theta \cos \theta
-   \left(p_{\hat \theta}^2-p_{\hat \phi}^2\right) \nonumber\\
-\fl \quad
+   \left(p_{\hat \theta}^2-p_{\hat \phi}^2\right) \\
+\quad
   +2
    (p^{\hat r}-p^{\hat t}) \left\lgroup a \sin \theta \left[a^2
    \left(p_{\hat \theta} \,(a-r) (a+r) \cos 2\theta+2
    \sqrt{\Delta } \,p^{\hat t}\, r \sin 2 \theta
    \right)
-   \right.\right. \nonumber\\
-\fl \quad\quad
+   \right.\right. \\
+\quad\quad
  \left.\left.
  +p_{\hat \theta} \,\left(a^4-3 a^2 r^2-6
    r^4\right)\right]
    -2 p_{\hat \phi}\, \left(a^2+r^2\right)^3
    \cot \theta\right\rgroup
    \\
-\fl \quad
+\quad
    -a^2 p_{\hat \phi}\, \sin \theta
    \left\lgroup 2 \sqrt{\Delta } \,p_{\hat \theta}\, \sin \theta
    \left[a^2 (r-1) \cos 2\theta+a^2 (r-1)+2 r^2
    (r+3)\right]
-   \right. \nonumber \\
-\fl \quad\quad
+   \right. \\
+\quad\quad
     \left.
    +a^2 \Delta  p^{\hat t}\, \cos 3\theta+\cos
    \theta \left[a^4 (7 p^{\hat t}-4 p^{\hat r})+a^2 r
    (p^{\hat t} \,(15 r-22)-8 p^{\hat r} \,(r-2))
-\right.\right. \nonumber \\
-\fl \quad\quad\quad
+\right.\right. \\
+\quad\quad\quad
    \left.\left.
 -4 r^3 (p^{\hat r}\,
    (r-4)-2 p^{\hat t}\, (r-3))\right]\right\rgroup
-   \Bigg\} \;. \nonumber 
-    
+   \Bigg\} \;.
 \end{aligned}
 $$
 (c) A complex component $\Psi_{0*}$ of the Weyl tensor, evaluated on vectors constructed from the ray’s 4-momentum; its real and imaginary parts work out to be:
 
 $$
 \begin{aligned}
-\fl
-\Re(\Psi_{0*}) = {1\over 2 (w-1) (p^{\hat r}-p^{\hat t})^2}
+\Re(\Psi_{0*}) = \frac{1}{2 (w-1) (p^{\hat r}-p^{\hat t})^2}
 \Bigg\{
 Q_1 \left\lgroup-3 w \left(p_{\hat \theta}^2-p_{\hat \phi}^2\right)^2-3 p_{\hat r}^4 w
 +2 p_{\hat r}^3 [3 p^{\hat t} \,w+p_{\hat \phi} \,S (w-1)]
-\right.\nonumber\\
-\fl 
+\right.\\
  \left.
     +6 p_{\hat r}^2 \left[p_{\hat \theta}^2-(p^{\hat t})^2\, w-p^{\hat t}\, p_{\hat \phi} \,S (w-1)-p_{\hat \phi}^2 (w+1)\right]
     +2 p^{\hat r} \left[p_{\hat \phi}\, S (w-1) \left(p_{\hat \phi}^2-3 p_{\hat \theta}^2\right)
-\right.\right.\nonumber\\   
-\fl \left. \left. 
+\right.\right.\\   
+\left. \left. 
 +3 (p^{\hat t})^3 w
    +3 (p^{\hat t})^2 p_{\hat \phi}\, S (w-1)-3 p^{\hat t}\, (w+2)
    \left(p_{\hat \theta}^2-p_{\hat \phi}^2\right)\right]-3 (p^{\hat t})^4 w-2 (p^{\hat t})^3
    p_{\hat \phi}\, S (w-1)
-\right. \nonumber\\
-\fl \left.
+\right. \\
+\left.
 +6 (p^{\hat t})^2 \left[p_{\hat \theta}^2 (w+1)-
    p_{\hat \phi}^2\right]
 -2 p^{\hat t}\, p_{\hat \phi} \,S (w-1) \left(p_{\hat \phi}^2-3 p_{\hat \theta}^2\right)\right\rgroup \; + \; 
    2\,  Q_2\,p_{\hat \theta}\, \left\lgroup3 p_{\hat \phi}\, w \left(p_{\hat \phi}^2-p_{\hat \theta}^2\right)\right.
-   \nonumber\\
-\fl \left.
+   \\
+\left.
 +p_{\hat r}^3 S(1- w)+3 p_{\hat r}^2 [p^{\hat t} \,S
    (w-1)+p_{\hat \phi}\, (w+2)]   -p_{\hat r}\, \left[-S (w-1) \left(p_{\hat \theta}^2-3
    p_{\hat \phi}^2\right) +3 (p^{\hat t})^2 S (w-1)
-\right. \right.\nonumber\\
-\fl \left.\left.
+\right. \right.\\
+\left.\left.
 +6 p^{\hat t} \,p_{\hat \phi}\,
    (w+2)\right]
 +(p^{\hat t})^3 S (w-1)+3 (p^{\hat t})^2 p_{\hat \phi} \,(w+2)-p^{\hat t}\, S (w-1)
    \left(p_{\hat \theta}^2-3 p_{\hat \phi}^2\right)\right\rgroup
    \Bigg\}  \;,
-
-    
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\fl
-\Im(\Psi_{0*}) = {1\over (w-1) (p^{\hat r}-p^{\hat t})^2}
+\Im(\Psi_{0*}) = \frac{1}{(w-1) (p^{\hat r}-p^{\hat t})^2}
 \Bigg\{
 -Q_2 \left\lgroup 6 p_{\hat \theta}^2 p_{\hat \phi}^2 w+p_{\hat r}^3 [3 p^{\hat t}\,
    w+p_{\hat \phi} \,S (w-1)]
-   \right. \nonumber\\
-\fl \left.
+   \right. \\
+\left.
 +3 p_{\hat r}^2 \left[p_{\hat \theta}^2 (w+1)-2 (p^{\hat t})^2 w     
-   -p^{\hat t}\, p_{\hat \phi} \,S (w-1)-p_{\hat \phi}^2\right]+p_{\hat r}\, \left[p_{\hat \phi} \,S (w-1) \left(p_{\hat \phi}^2-3 p_{\hat \theta}^2\right) \right. \right. \nonumber\\
-\fl \left.\left. 
+   -p^{\hat t}\, p_{\hat \phi} \,S (w-1)-p_{\hat \phi}^2\right]+p_{\hat r}\, \left[p_{\hat \phi} \,S (w-1) \left(p_{\hat \phi}^2-3 p_{\hat \theta}^2\right) \right. \right. \\
+\left.\left. 
 +3 (p^{\hat t})^3 w+3
    (p^{\hat t})^2 p_{\hat \phi}\, S (w-1)
    -3 p^{\hat t} \,(w+2) \left(p_{\hat \theta}^2-p_{\hat \phi}^2\right)\right]-(p^{\hat t})^3 p_{\hat \phi} \,S (w-1)\right\rgroup
-\nonumber\\
-\fl
+\\
 +3 (p^{\hat t})^2
    \left[p_{\hat \theta}^2-p_{\hat \phi}^2 (w+1)\right]-p^{\hat t}\, p_{\hat \phi} \,S
    (w-1) \left(p_{\hat \phi}^2-3 p_{\hat \theta}^2\right)
    +Q_1\,p_{\hat \theta}\,  \left\lgroup3 p_{\hat \phi} \,w \left(p_{\hat \phi}^2-p_{\hat \theta}^2\right)
    \right. \\
-\fl
    +p_{\hat r}^3 S(1- w)+3 p_{\hat r}^2 [p^{\hat t} \,S (w-1)+p_{\hat \phi}\,
    (w+2)]-p_{\hat r}\, \left[-S (w-1) \left(p_{\hat \theta}^2-3 p_{\hat \phi}^2\right)
       +3 (p^{\hat t})^2 S (w-1)
-   \right. \nonumber \\
-\fl
+   \right. \\
 \left. \left. 
 +6 p^{\hat t} \,p_{\hat \phi} \,(w+2)\right]+(p^{\hat t})^3 S (w-1)+3
    (p^{\hat t})^2 p_{\hat \phi} \,(w+2)-p^{\hat t} \,S (w-1) \left(p_{\hat \theta}^2-3
-   p_{\hat \phi}^2\right)\right\rgroup   \Bigg\}  \;. \nonumber
-
-    
+   p_{\hat \phi}^2\right)\right\rgroup   \Bigg\}  \;.
 \end{aligned}
 $$
 Here $Q_1$, $Q_2$, $w$, and $S$ are given by
 $$
 \begin{aligned}
-Q_1 = {r(r^2 - 3 a^2 \cos^2\theta)\over \rho^6}\;,\quad
-Q_2 ={ a \cos\theta(3 r^2-a^2 \cos^2\theta) \over \rho^6}\;,\nonumber \\
-w= {\Delta a^2 \sin^2\theta\over (r^2+a^2)^2}\;, \quad
-S = {3 a \sqrt{\Delta}(r^2+a^2)\sin\theta \over \Sigma^2}\;.
-
+Q_1 = \frac{r(r^2 - 3 a^2 \cos^2\theta)}{\rho^6}\;,\quad
+Q_2 =\frac{ a \cos\theta(3 r^2-a^2 \cos^2\theta)}{\rho^6}\;,\\
+w= \frac{\Delta a^2 \sin^2\theta}{(r^2+a^2)^2}\;, \quad
+S = \frac{3 a \sqrt{\Delta}(r^2+a^2)\sin\theta}{\Sigma^2}\;.
 \end{aligned}
 $$
 
@@ -685,41 +650,33 @@ If the ray bundle begins at the camera with a tiny circular angular diameter $\d
 2.  Integrate the following differential equations backward along the ray toward its source at the celestial sphere, i.e. from $\zeta=0$ to $\zeta_f$. These are coupled to the ray equations (15) for the reference ray.
     $$
     \begin{aligned}
-    \fl
     \ddot u = - \Psi (g \cos\psi + h \sin\psi)\;, \quad
-    \ddot v = - \Psi(g\sin\psi-h \cos\psi)\;,\nonumber \\
-    \fl
+    \ddot v = - \Psi(g\sin\psi-h \cos\psi)\;,\\
     \ddot g = - \Psi(u\cos\psi + v \sin\psi)\;, \quad
     \ddot h = - \Psi(u\sin\psi - v\cos\psi)\;, \quad
     \dot \chi = \mathcal M\;.
-    
     \end{aligned}
     $$
     Here
     $$
-    \fl
     \Psi = | \Psi_{0*} | = \sqrt{[\Re(\Psi_{0*})]^2 + [\Im(\Psi_{0*})]^2}\;, \quad
     \psi = \arg(\Psi_{0*} ) -2\chi \;.
     $$
 
 3.  Upon reaching the celestial sphere at $\zeta = \zeta_f$, evaluate the angular diameters of the bundle’s major and minor axes using the equations
     $$
-    \fl
     \delta_+ = \delta' (\sqrt{\dot u^2+\dot v^2} + \sqrt{\dot g^2+\dot h^2})\;, \quad
     \delta_- = \delta' (\sqrt{\dot u^2 +\dot v^2} - \sqrt{\dot g^2+\dot h^2})\;. 
-    
     $$
     Here $\delta'$ is the angular radius that the bundle would have had at the celestial sphere if spacetime curvature had not affected it:
     $$
     \delta' = \delta_{cs}
-     \left({\sqrt{1-\beta^2} \over 1-\beta N_y } \right)
-    \left({1-b\omega \over \alpha}\right)_c\;,
-    
+     \left(\frac{\sqrt{1-\beta^2}}{1-\beta N_y} \right)
+    \left(\frac{1-b\omega}{\alpha}\right)_c\;,
     $$
     where the right hand side is to be evaluated at the camera. Also evaluate the bundle’s orientation angle at the celestial sphere from
     $$
-    \mu = \chi +{1\over2}\arg[(\dot u+i\dot v)(\dot g + i \dot h)]\;,
-    
+    \mu = \chi +\frac{1}{2}\arg[(\dot u+i\dot v)(\dot g + i \dot h)]\;,
     $$
     with the right hand sides evaluated at the celestial sphere, $\zeta=\zeta_f$, and with $i = \sqrt{-1}$. The first term, $\chi$, is the contribution from parallel transporting the bundle’s major axis along the reference ray; the second term is the deviation from parallel transport caused by spacetime curvature.
 
@@ -727,15 +684,13 @@ If the ray bundle begins at the camera with a tiny circular angular diameter $\d
 
 Our prescription, for a ray bundle that begins elliptical at the camera, is this:
 
-1.  In the camera’s proper reference frame, specify the Cartesian components of the bundle’s major axis $\{J_x,J_y,J_z\}$ (a unit vector), subject to the constraint that $\bf J$ be orthogonal to the ray direction ${\bf n} = - {\bf N}$ [Equation (8)], $J_x n_x +  J_y n_y + J_z n_z = 0$.
+1.  In the camera’s proper reference frame, specify the Cartesian components of the bundle’s major axis $\{J_x,J_y,J_z\}$ (a unit vector), subject to the constraint that $\mathbf{J}$ be orthogonal to the ray direction $\mathbf{n} = - \mathbf{N}$ [Equation (8)], $J_x n_x +  J_y n_y + J_z n_z = 0$.
 
 2.  Compute the major-axis direction in the FIDO frame using the transformation equations
     $$
-    \fl
-    J_{F\,y}  = {\sqrt{1-\beta^2} J_y  \over 1+\beta n_y}\; \quad
-    J_{F\,x} = J_x - {\beta n_x J_y \over 1+\beta n_y}\; \quad
-    J_{F\,z} =J_z -{\beta n_z  J_y\over 1+\beta n_y}\;,
-    
+    J_{F\,y}  = \frac{\sqrt{1-\beta^2} J_y}{1+\beta n_y}\; \quad
+    J_{F\,x} = J_x - \frac{\beta n_x J_y}{1+\beta n_y}\; \quad
+    J_{F\,z} =J_z -\frac{\beta n_z  J_y}{1+\beta n_y}\;,
     $$
     where $\beta$ is the camera’s speed (in the $y$ direction) relative to the FIDO at its location.
 
@@ -744,13 +699,11 @@ Our prescription, for a ray bundle that begins elliptical at the camera, is this
 4.  Then the initial conditions for the integration variables $u$, $v$, $g$, $h$, $\chi$ are
     $$
     \begin{aligned}
-    \fl
      u,v,g,h,\chi,\dot\chi \; \;\textrm{all vanish;} \quad
      \dot u = {\mathbf a} \cdot {\mathbf J}_F {(1+e)}/2\;,  \quad
-    \dot v = {\mathbf b} \cdot {\mathbf J}_F {(1+e)}/2\;, \nonumber \\
+    \dot v = {\mathbf b} \cdot {\mathbf J}_F {(1+e)}/2\;, \\
     \dot g = {\mathbf a} \cdot {\mathbf J}_F {(1-e)}/2\;, \quad
     \dot h = {\mathbf b} \cdot {\mathbf J}_F {(1-e)}/2\;. 
-    
     \end{aligned}
     $$
     Here ${\mathbf a} \cdot {\mathbf J}_F = a_x J_{F\,x} + a_y J_{F\,y}
@@ -758,16 +711,15 @@ Our prescription, for a ray bundle that begins elliptical at the camera, is this
     $$
     \begin{aligned}
     a_{\hat r} = n_{F\,\hat\theta}  \;, \quad
-    a_{\hat \theta}=1 -{n_{F\,\hat\theta} ^2\over(1-n_{F\,\hat r} )}\;,\quad
-    a_{\hat \phi} = - {n_{F\,\hat\theta} n_{F\,\hat\phi}  \over (1-n_{F\,\hat r})}\;; \nonumber
+    a_{\hat \theta}=1 -\frac{n_{F\,\hat\theta} ^2}{(1-n_{F\,\hat r} )}\;,\quad
+    a_{\hat \phi} = - \frac{n_{F\,\hat\theta} n_{F\,\hat\phi}}{(1-n_{F\,\hat r})}\;; 
     \end{aligned}
     $$
     $$
     \begin{aligned}
     b_{\hat r}=n_{F\,\hat\phi} \;, \quad
-    b_{\hat \theta}= -{n_{F\,\hat\theta} n_{F\,\hat\phi} \over (1-n_{F\,\hat r} )}\;, \quad
-    b_{\hat \phi}= 1 - {n_{F\,\hat\phi}^2\over(1-n_{F\,\hat r})}\;.
-    
+    b_{\hat \theta}= -\frac{n_{F\,\hat\theta} n_{F\,\hat\phi}}{(1-n_{F\,\hat r} )}\;, \quad
+    b_{\hat \phi}= 1 - \frac{n_{F\,\hat\phi}^2}{(1-n_{F\,\hat r})}\;.
     \end{aligned}
     $$
 
@@ -777,64 +729,57 @@ Our prescription, for a ray bundle that begins elliptical at the camera, is this
 
 For completeness we briefly describe the Pineault-Roeder [35, 36] foundations for these ray-bundle-evolution prescriptions.
 
-At an arbitrary location $\zeta$ along the reference ray, in the reference frame of a FIDO there, denote by $\{n_{F\,\hat r}\,, n_{F\, \hat\theta}\,, n_{F\, \hat \phi}\}$ the components of the fiducial ray’s unit tangent vector. (These are the same $n_F$’s as in the previous two subsections, extended to the fiducial ray’s entire world line.) And at this arbitrary $\zeta$, introduce the unit basis vectors $\bf a$ and $\bf b$ [Eqs. (31)] that span the plane orthogonal to the fiducial ray.
+At an arbitrary location $\zeta$ along the reference ray, in the reference frame of a FIDO there, denote by $\{n_{F\,\hat r}\,, n_{F\, \hat\theta}\,, n_{F\, \hat \phi}\}$ the components of the fiducial ray’s unit tangent vector. (These are the same $n_F$’s as in the previous two subsections, extended to the fiducial ray’s entire world line.) And at this arbitrary $\zeta$, introduce the unit basis vectors $\mathbf{a}$ and $\mathbf{b}$ [Eqs. (31)] that span the plane orthogonal to the fiducial ray.
 
-Notice that far from the black hole (at the celestial sphere), where $n_{F\,\hat r}=-1$ (negative because the reference ray is incoming), $n_{F\,\hat\theta} = n_{F\,\hat\phi}=0$, the only nonzero components of these basis vectors are $a_{\hat \theta} = 1$ and $b_{\hat \phi}=1$; so ${\bf a} = {\bf e}_{\hat \theta}$ and ${\bf  b} = {\bf  e}_{\hat \phi}$.
+Notice that far from the black hole (at the celestial sphere), where $n_{F\,\hat r}=-1$ (negative because the reference ray is incoming), $n_{F\,\hat\theta} = n_{F\,\hat\phi}=0$, the only nonzero components of these basis vectors are $a_{\hat \theta} = 1$ and $b_{\hat \phi}=1$; so $\mathbf{a} = \mathbf{e}_{\hat \theta}$ and $\mathbf{b} = \mathbf{e}_{\hat \phi}$.
 
-We can think of the transverse plane at $\zeta$ as the complex plane, and think of the $\bf a$ direction as the real axis for complex numbers, and $\bf b$ as the imaginary axis. Then any transverse vector $\bf Y$ can be represented by a complex number $Y$, with
+We can think of the transverse plane at $\zeta$ as the complex plane, and think of the $\mathbf{a}$ direction as the real axis for complex numbers, and $\mathbf{b}$ as the imaginary axis. Then any transverse vector $\mathbf{Y}$ can be represented by a complex number $Y$, with
 $$
-{\bf Y} = Y_a \,{\bf a} + Y_b\, {\bf b}\;, \quad Y = Y_a + i Y_b\;.
-
+\mathbf{Y} = Y_a \,\mathbf{a} + Y_b\, \mathbf{b}\;, \quad Y = Y_a + i Y_b\;.
 $$
 
 To describe the ray bundle and its evolution, (following Pineault and Roeder) we introduce two complex numbers (transverse vectors) $\xi$ and $\eta$, whose real and imaginary parts are functions that are evolved by the ray-bundle equations (23):
 $$
 \xi = u+iv\;, \quad \eta = g+ih\;.
-
 $$
 The outer edge of the ray bundle, at location $\zeta$ along the reference ray, is described by the complex number
 $$
 Y = ( \xi \,e^{i \sigma} + \eta\, e^{-i \sigma}) e^{i\chi}\;,
+$$
+where $\chi$ is also evolved by the ray-bundle equations. Here $\sigma$ is a parameter that ranges from $0$ to $2\pi$, and as it changes, it carries the head of the vector $\mathbf{Y}$ around the bundle’s edge. That vector, of course, is given by
+$$
+\mathbf{Y} = {\Re}[(\xi\, e^{i \sigma} + \eta \,e^{-i\sigma})e^{i\chi}]\mathbf{a} +
+{\Im}[(\xi \,e^{i \sigma} + \eta \,e^{-i\sigma})e^{i\chi}] \mathbf{b}\;
+$$
+[cf. Eq. (32)], and its tail sits on the reference ray while its head sits on the edge of the bundle. One can verify that the shape of this $\mathbf{Y}(\sigma)$, with $\sigma$ varying from 0 to $2\pi$, is an ellipse.
 
+Let us denote by $\nu$ and $\lambda$ the arguments of $\xi$ and $\eta$, so $\xi= |\xi|\, e^{i\nu}$, $\eta = |\eta| e^{i\lambda}$. Then Eq. (34) reads $Y= |\xi| e^{i(\nu+\sigma+\chi)} +  |\eta| e^{i(\lambda-\sigma+\chi)}$. As $\sigma$ varies from 0 to $2\pi$, the modulus of $Y$ (equal to the length of the vector $\mathbf{Y}$) reaches its largest value when the phase of the two terms is the same, i.e. when $\nu+\sigma = \lambda - \sigma$, or equivalently when $\sigma= \frac12(\lambda-\nu)$. This maximal value of $|Y|$ is
 $$
-where $\chi$ is also evolved by the ray-bundle equations. Here $\sigma$ is a parameter that ranges from $0$ to $2\pi$, and as it changes, it carries the head of the vector $\bf Y$ around the bundle’s edge. That vector, of course, is given by
+|\mathbf{Y}|_{\rm max} = |Y|_{\rm max} = |\xi|+|\eta|\;,
 $$
-{\bf Y} = {\Re}[(\xi\, e^{i \sigma} + \eta \,e^{-i\sigma})e^{i\chi}]{\bf a} +
-{\Im}[(\xi \,e^{i \sigma} + \eta \,e^{-i\sigma})e^{i\chi}] {\bf b}\;
-
-$$
-[cf. Eq. (32)], and its tail sits on the reference ray while its head sits on the edge of the bundle. One can verify that the shape of this ${\bf Y}(\sigma)$, with $\sigma$ varying from 0 to $2\pi$, is an ellipse.
-
-Let us denote by $\nu$ and $\lambda$ the arguments of $\xi$ and $\eta$, so $\xi= |\xi|\, e^{i\nu}$, $\eta = |\eta| e^{i\lambda}$. Then Eq. (34) reads $Y= |\xi| e^{i(\nu+\sigma+\chi)} +  |\eta| e^{i(\lambda-\sigma+\chi)}$. As $\sigma$ varies from 0 to $2\pi$, the modulus of $Y$ (equal to the length of the vector $\bf Y$) reaches its largest value when the phase of the two terms is the same, i.e. when $\nu+\sigma = \lambda - \sigma$, or equivalently when $\sigma= \frac12(\lambda-\nu)$. This maximal value of $|Y|$ is
-$$
-|{\bf Y}|_{\rm max} = |Y|_{\rm max} = |\xi|+|\eta|\;,
-$$
-and the argument of $Y$ at the max (the angle of $\bf Y$ to $\bf a$) is
+and the argument of $Y$ at the max (the angle of $\mathbf{Y}$ to $\mathbf{a}$) is
 $$
 \mu = \nu + \sigma +\chi = \frac12(\nu+\lambda) +\chi = 
 \frac12 \arg(\xi\, \eta) +\chi\;.
-
 $$
-The major diameter (not angular diameter) of the elliptical ray bundle, as measured by a FIDO at the location $\zeta$, is this $|{\bf Y}|_{\rm max}$ multiplied by $\delta_F = \delta_{\rm cs} (f_c/f_F)$:
+The major diameter (not angular diameter) of the elliptical ray bundle, as measured by a FIDO at the location $\zeta$, is this $|\mathbf{Y}|_{\rm max}$ multiplied by $\delta_F = \delta_{\rm cs} (f_c/f_F)$:
 $$
-\textrm{(major diameter of ellipse)} = \delta_F |{\bf Y}|_{\rm max}
+\textrm{(major diameter of ellipse)} = \delta_F |\mathbf{Y}|_{\rm max}
 = \delta_F (|\xi|+|\eta|)\;.
-
 $$
 
 When the bundle reaches the celestial sphere, its measured angular diameter is the rate of increase of this major diameter with distance traveled. But at the celestial sphere, the distance traveled is equal to the affine parameter $\zeta$, so the measured angular diameter is $\delta_F 
-(d|{\bf Y}|_{\rm max}/d\zeta)$. Now, the FIDO-measured light frequency $f_F$ is equal to $f\,'$ at the celestial sphere, and the real and imaginary parts of $\xi = u+iv$ and $\eta=g+ih$ are increasing linearly with $\zeta$, so it turns out that the formula $\delta_F (d|{\bf Y}|_{\rm max} /
-d\zeta)$ becomes the first of Eqs. (25); and the angle $\mu$ of the major axis to the real axis $\bf a$, Eq. (37), becomes Eq. (27).
+(d|\mathbf{Y}|_{\rm max}/d\zeta)$. Now, the FIDO-measured light frequency $f_F$ is equal to $f\,'$ at the celestial sphere, and the real and imaginary parts of $\xi = u+iv$ and $\eta=g+ih$ are increasing linearly with $\zeta$, so it turns out that the formula $\delta_F (d|\mathbf{Y}|_{\rm max} /
+d\zeta)$ becomes the first of Eqs. (25); and the angle $\mu$ of the major axis to the real axis $\mathbf{a}$, Eq. (37), becomes Eq. (27).
 
 By an argument similar to the first part of the paragraph before last, one can deduce that anywhere along the evolving ray bundle
 $$
-\textrm{(minor diameter of ellipse)} = \delta_F |{\bf Y}|_{\rm min}
+\textrm{(minor diameter of ellipse)} = \delta_F |\mathbf{Y}|_{\rm min}
 = \delta_F (|\xi|-|\eta|)\;,
-
 $$
 and correspondingly that the minor angular diameter at the celestial sphere is the second of Eqs. (25).
 
-The evolution equations (23) are the equation of geodesic deviation for the separation vector whose spatial part in a FIDO reference frame is the vector ${\bf Y}$ [Eq. (35)] at fixed $\sigma$; see Section II of Pineault and Roeder [36], and see [55].
+The evolution equations (23) are the equation of geodesic deviation for the separation vector whose spatial part in a FIDO reference frame is the vector $\mathbf{Y}$ [Eq. (35)] at fixed $\sigma$; see Section II of Pineault and Roeder [36], and see [55].
 
 ## Filtering
 
